@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회의실 예약</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!--
+  회의실 예약 서비스 화면 (E2E 테스트 예제)
+  - 로그인, 내 예약 목록, 예약 등록과 변경, 취소 확인 팝업
+  - 테스트에서 찾기 쉽게 주요 요소에 data-testid 를 붙임
+-->
+<main id="login-view" class="card narrow" hidden>
+  <h1>회의실 예약</h1>
+  <form id="login-form" data-testid="login-form">
+    <label>아이디 <input name="username" data-testid="login-username" autocomplete="username" required></label>
+    <label>비밀번호 <input name="password" type="password" data-testid="login-password" autocomplete="current-password" required></label>
+    <p class="error" data-testid="login-error" hidden></p>
+    <button type="submit" class="primary" data-testid="login-submit">로그인</button>
+  </form>
+  <p class="hint">예제 계정: kim 또는 lee, 비밀번호 1234</p>
+</main>
+
+<main id="app-view" hidden>
+  <header class="bar">
+    <h1>내 예약</h1>
+    <span class="me" data-testid="me-name"></span>
+    <button type="button" data-testid="logout">로그아웃</button>
+    <button type="button" class="primary" data-testid="open-create">+ 예약</button>
+  </header>
+  <p class="error" data-testid="list-error" hidden></p>
+  <p class="empty" data-testid="empty" hidden>아직 예약이 없습니다.</p>
+  <ul class="list" data-testid="reservation-list"></ul>
+</main>
+
+<dialog id="form-dialog" data-testid="reservation-form">
+  <form id="reservation-form" method="dialog">
+    <h2 id="form-title">예약 등록</h2>
+    <label>회의실 <select name="roomId" data-testid="form-room" required></select></label>
+    <label>제목 <input name="title" data-testid="form-title" maxlength="100" required></label>
+    <label>날짜 <input name="date" type="date" data-testid="form-date" required></label>
+    <div class="row">
+      <label>시작 <input name="start" type="time" step="1800" data-testid="form-start" required></label>
+      <label>종료 <input name="end" type="time" step="1800" data-testid="form-end" required></label>
+    </div>
+    <p class="error" data-testid="form-error" hidden></p>
+    <div class="actions">
+      <button type="button" data-testid="form-close">닫기</button>
+      <button type="submit" class="primary" data-testid="form-submit">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cancel-dialog" data-testid="cancel-dialog">
+  <h2>예약을 취소할까요?</h2>
+  <p data-testid="cancel-target"></p>
+  <p class="error" data-testid="cancel-error" hidden></p>
+  <div class="actions">
+    <button type="button" data-testid="cancel-close">닫기</button>
+    <button type="button" class="danger" data-testid="cancel-confirm">예약 취소</button>
+  </div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
