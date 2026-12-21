@@ -13,6 +13,9 @@ E2E 테스트 예제 서비스입니다. Kotlin Spring Boot 서버가 API 와 �
 - DB 는 메모리 H2 라 서버를 다시 켜면 비어 있는 상태로 시작
 - 시각을 고정하려면: `./gradlew bootRun --args='--app.now=2026-12-10T10:30:00'`
   - 이용 중, 이용 완료 상태를 만들어 볼 때 사용
+- 테스트용 시계를 켜려면: `--app.test-clock=true`
+  - 요청 헤더 `X-Test-Now: 2026-12-11T10:00:00` 을 보낸 요청만 그 시각으로 처리
+  - E2E 테스트(`playwright.config.ts`)가 사용, 운영 실행에서는 켜지 않음
 
 ## 테스트
 

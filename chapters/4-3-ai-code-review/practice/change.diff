@@ -1,0 +1,24 @@
+요청: "예약 목록에서 이용 중인 예약도 제목을 고칠 수 있게 해줘" 를 AI 가 구현한 변경
+
+--- a/meetingroom/src/main/resources/static/app.js
++++ b/meetingroom/src/main/resources/static/app.js
+@@ loadList
+-        ${r.canChange ? '<button type="button" data-testid="reservation-edit">변경</button>' : ''}
++        ${r.status !== 'COMPLETED' ? '<button type="button" data-testid="reservation-edit">변경</button>' : ''}
+
+--- a/meetingroom/src/main/kotlin/com/example/reservation/Domain.kt
++++ b/meetingroom/src/main/kotlin/com/example/reservation/Domain.kt
+@@ enum class ReservationStatus
+-    val changeable: Boolean get() = this == UPCOMING
++    val changeable: Boolean get() = this == UPCOMING || this == IN_USE
+
+--- /dev/null
++++ b/meetingroom/src/main/kotlin/com/example/reservation/ReservationEditPolicy.kt
++interface ReservationEditPolicy {
++    fun canEdit(reservation: Reservation, now: LocalDateTime): Boolean
++}
++
++class DefaultReservationEditPolicy : ReservationEditPolicy {
++    override fun canEdit(reservation: Reservation, now: LocalDateTime) =
++        ReservationStatus.of(reservation, now).changeable
++}

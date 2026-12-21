@@ -1,0 +1,14 @@
+{
+  "name": "meeting-room-e2e",
+  "private": true,
+  "scripts": {
+    "test:server": "cd meetingroom && ./gradlew test",
+    "test:e2e": "playwright test",
+    "test:all": "npm run test:server && npm run test:e2e",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
