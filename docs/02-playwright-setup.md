@@ -100,29 +100,19 @@ npx playwright codegen http://localhost:8095
 
 ## 회의실 예약 서비스에 연결
 
-- 예제 앱 실행 주소: http://localhost:8095
 - Playwright는 저장소 맨 위에 설치하고, 테스트는 `e2e/` 폴더에 둠
-- `playwright.config.ts`에 기본 주소와 앱 자동 실행을 설정
+- 실제 설정: [../playwright.config.ts](../playwright.config.ts)
 
-```ts
-import { defineConfig } from '@playwright/test'
+| 설정 | 값 | 이유 |
+|---|---|---|
+| `webServer` | 테스트 전용 서버를 8097 포트로 실행 | 실행마다 빈 DB, 개발용 8095 서버와 겹치지 않음 |
+| `--app.now` | `2026-12-10T09:00:00` | 이용 전 상태를 매번 같게 재현 |
+| `--app.test-clock` | `true` | 요청 헤더 `X-Test-Now` 로 그 요청의 시각을 바꿔 이용 중, 이용 완료 화면을 만듦 |
+| `projects` | `setup` 다음에 `chromium` | 한 번 로그인한 상태(`playwright/.auth/kim.json`)를 모든 테스트가 재사용 |
+| `trace` | `on-first-retry` | 재시도할 때 단계별 기록을 남김 |
 
-export default defineConfig({
-  testDir: './e2e',
-  use: {
-    baseURL: 'http://localhost:8095',
-    trace: 'on-first-retry',
-  },
-  webServer: {
-    command: 'cd meetingroom && ./gradlew bootRun --args="--app.now=2026-12-10T09:00:00"',
-    url: 'http://localhost:8095',
-    reuseExistingServer: !process.env.CI,
-  },
-})
-```
-
-- `--app.now`로 앱의 현재 시각을 고정
-  - 이용 전, 이용 중, 이용 완료 상태를 같은 결과로 재현하기 위한 설정
-- `webServer`, `trace` 설정의 세부 옵션은 공식 문서에서 다시 확인 필요 [확인 필요]
+- `webServer`, `trace` 세부 옵션 공식 문서
   - https://playwright.dev/docs/test-webserver
   - https://playwright.dev/docs/trace-viewer
+- 로그인 상태 재사용 공식 문서
+  - https://playwright.dev/docs/auth
