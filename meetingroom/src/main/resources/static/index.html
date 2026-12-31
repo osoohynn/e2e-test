@@ -40,11 +40,14 @@
     <h2 id="form-title">예약 등록</h2>
     <label>회의실 <select name="roomId" data-testid="form-room" required></select></label>
     <label>제목 <input name="title" data-testid="form-title" maxlength="100" required></label>
+    <label>메모 (선택) <input name="memo" data-testid="form-memo" maxlength="200"></label>
     <label>날짜 <input name="date" type="date" data-testid="form-date" required></label>
     <div class="row">
       <label>시작 <input name="start" type="time" step="1800" data-testid="form-start" required></label>
       <label>종료 <input name="end" type="time" step="1800" data-testid="form-end" required></label>
     </div>
+    <label>사용 인원 <input name="attendees" type="number" min="1" step="1" data-testid="form-attendees" required></label>
+    <p class="error" data-testid="availability-error" hidden></p>
     <p class="error" data-testid="form-error" hidden></p>
     <div class="actions">
       <button type="button" data-testid="form-close">닫기</button>

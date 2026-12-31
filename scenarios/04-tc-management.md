@@ -25,6 +25,9 @@
 | TC-08 | 끝나는 시각에 시작은 허용 | FR-01 | P1 | E2E | `e2e/create.spec.ts` TC-08 |
 | TC-09 ~ TC-14 | 겹침, 시각 경계 | FR-01 | P1 | API | 미작성 |
 | TC-15 | 제목 100자 제한 | FR-01 | P2 | E2E | `e2e/create.spec.ts` TC-15 |
+| TC-16 | 입력한 메모가 저장됨 | FR-01 | P1 | E2E | `e2e/create.spec.ts` TC-16 |
+| TC-17 | 메모 200자 제한 | FR-01 | P2 | E2E | `e2e/create.spec.ts` TC-17 |
+| TC-18 | 메모 201자 등록 400 | FR-01, NFR-02 | P1 | API | `ReservationApiTest` rejectsLongMemo |
 
 ## FR-02 내 예약 목록
 
@@ -46,6 +49,7 @@
 | TC-34 | 자기 자신과는 겹침 아님 | FR-03 | P1 | API | 미작성 |
 | TC-35 | 이용 중이면 변경 버튼 없음 | FR-03, FR-07 | P0 | E2E | `e2e/time.spec.ts` TC-47 에서 함께 확인 |
 | TC-36 | 이용 중 변경 API 409 | FR-03, NFR-02 | P0 | API | 미작성 |
+| TC-37 | 메모를 바꿔 저장 | FR-03 | P1 | E2E | `e2e/change.spec.ts` TC-37 |
 
 ## FR-04, FR-05 예약 취소
 
@@ -77,6 +81,28 @@
 | TC-71 | 다른 사람 예약 취소 403 | FR-08 | P0 | API | `e2e/api.spec.ts` TC-71, `ReservationApiTest` forbidsOthers |
 | TC-72 | 다른 사람 예약 변경 403 | FR-08 | P0 | API | 미작성 |
 | TC-73 | 없는 예약 404 | FR-08 | P1 | API | 미작성 |
+
+## FR-09 예약 가능 여부 조회와 사용 인원
+
+| ID | 내용 | 요구사항 | 우선순위 | 검증 방식 | 테스트 위치 |
+|---|---|---|---|---|---|
+| TC-90 | 정원 이하면 모두 예약 가능 | FR-09 | P0 | E2E | `e2e/availability.spec.ts` TC-90 |
+| TC-91 | 정원을 넘는 회의실에 정원 초과 표시 | FR-09 | P0 | E2E | `e2e/availability.spec.ts` TC-91 |
+| TC-92 | 겹치는 회의실에 이미 예약됨 표시 | FR-09 | P0 | E2E | `e2e/availability.spec.ts` TC-92 |
+| TC-93 | 다른 사람 예약은 정보 없이 이미 예약됨 | FR-08, FR-09 | P0 | API | `RoomAvailabilityTest` hidesOthersReservation |
+| TC-94 | 변경 중인 자기 예약은 겹침 아님 | FR-03, FR-09 | P1 | E2E | `e2e/availability.spec.ts` TC-94 |
+| TC-95 | 사용 인원이 저장됨 | FR-01 | P0 | E2E | `e2e/availability.spec.ts` TC-95 |
+| TC-96 | 정원과 같은 인원은 등록 | FR-01 | P1 | API | `RoomAvailabilityTest` acceptsCapacity |
+| TC-97 | 끝나는 시각부터 예약 가능 | FR-09 | P1 | API | `RoomAvailabilityTest` availableAfterEnd |
+| TC-98 | 취소된 예약은 겹침 아님 | FR-09 | P1 | API | `RoomAvailabilityTest` ignoresCanceled |
+| TC-99 | 인원을 비우면 저장되지 않음 | FR-01 | P1 | E2E | `e2e/availability.spec.ts` TC-99 |
+| TC-100 | 로그인 안 하면 조회 401 | NFR-02 | P0 | API | `RoomAvailabilityTest` rejectsAnonymous |
+| TC-101 | 정원 초과 등록 400 | FR-01, NFR-02 | P0 | API | `RoomAvailabilityTest` rejectsOverCapacity |
+| TC-102 | 0명 등록 400 | FR-01, NFR-02 | P1 | API | `RoomAvailabilityTest` rejectsZeroAttendees |
+| TC-103 | 정원 초과 변경 거절, 기존 인원 유지 | FR-03, NFR-04 | P0 | E2E | `e2e/availability.spec.ts` TC-103 |
+| TC-104 | 두 이유가 겹치면 정원 초과만 | FR-09 | P2 | API | `RoomAvailabilityTest` prefersOverCapacity |
+| TC-105 | 잘못된 시간이면 오류 문구만 표시 | FR-09 | P1 | E2E | `e2e/availability.spec.ts` TC-105 |
+| TC-106 | 인원 기본값 1명 | FR-01 | P2 | E2E | `e2e/availability.spec.ts` TC-106 |
 
 ## 남은 작업
 - P0 미작성: TC-22, TC-36, TC-70, TC-72

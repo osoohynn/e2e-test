@@ -20,18 +20,20 @@ export function uniqueTitle(base: string): string {
 
 export type ReservationInput = {
   title: string
+  memo?: string
   date: string
   start?: string
   end?: string
   roomId?: number
+  attendees?: number
 }
 
 export type Reservation = { id: number; title: string; statusLabel: string }
 
 export async function createReservation(request: APIRequestContext, input: ReservationInput): Promise<Reservation> {
-  const { title, date, start = '10:00', end = '11:00', roomId = 1 } = input
+  const { title, memo, date, start = '10:00', end = '11:00', roomId = 1, attendees = 2 } = input
   const response = await request.post('/api/reservations', {
-    data: { roomId, title, startAt: `${date}T${start}:00`, endAt: `${date}T${end}:00` },
+    data: { roomId, title, memo, attendees, startAt: `${date}T${start}:00`, endAt: `${date}T${end}:00` },
   })
   expect(response.status(), await response.text()).toBe(201)
   return response.json()

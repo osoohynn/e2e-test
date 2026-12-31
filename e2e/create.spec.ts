@@ -1,5 +1,5 @@
 /*
- * FR-01 예약 등록 (scenarios/02-requirement-based-tc.md TC-01 ~ TC-15)
+ * FR-01 예약 등록 (scenarios/02-requirement-based-tc.md TC-01 ~ TC-17)
  */
 import { test, expect } from '@playwright/test'
 import { ReservationPage } from './pages/reservation-page'
@@ -81,5 +81,23 @@ test.describe('예약 등록', () => {
     await page.getByTestId('form-title').pressSequentially('가'.repeat(101))
 
     await expect(page.getByTestId('form-title')).toHaveValue('가'.repeat(100))
+  })
+
+  test('TC-16 입력한 메모가 저장되어 변경 팝업에 보인다', async () => {
+    const title = uniqueTitle('디자인 리뷰')
+
+    await reservations.openCreate()
+    await reservations.fillForm({ title, memo: '빔프로젝터 필요', date: nextDay() })
+    await reservations.save()
+    await reservations.openEdit(title)
+
+    await expect(reservations.formMemo()).toHaveValue('빔프로젝터 필요')
+  })
+
+  test('TC-17 메모는 200자까지만 입력된다', async () => {
+    await reservations.openCreate()
+    await reservations.formMemo().pressSequentially('가'.repeat(201))
+
+    await expect(reservations.formMemo()).toHaveValue('가'.repeat(200))
   })
 })
