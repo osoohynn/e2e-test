@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpSession
 import org.springframework.boot.ApplicationRunner
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.format.annotation.DateTimeFormat
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ExceptionHandler
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.ResponseStatus
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.bind.annotation.RestControllerAdvice
@@ -31,13 +33,22 @@ import java.time.LocalDateTime
  */
 data class LoginRequest(val username: String, val password: String)
 
-data class ReservationRequest(val roomId: Long, val title: String, val startAt: LocalDateTime, val endAt: LocalDateTime)
+data class ReservationRequest(
+    val roomId: Long,
+    val title: String,
+    val memo: String = "",
+    val startAt: LocalDateTime,
+    val endAt: LocalDateTime,
+    val attendees: Int = 0,
+)
 
 data class ReservationResponse(
     val id: Long,
     val roomId: Long,
     val roomName: String,
     val title: String,
+    val memo: String,
+    val attendees: Int,
     val startAt: LocalDateTime,
     val endAt: LocalDateTime,
     val status: ReservationStatus,
@@ -79,6 +90,15 @@ class ReservationController(
     @GetMapping("/rooms")
     fun rooms(): List<Room> = roomRepository.findAll().sortedBy { it.id }
 
+    @GetMapping("/rooms/availability")
+    fun availability(
+        session: HttpSession,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) startAt: LocalDateTime,
+        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) endAt: LocalDateTime,
+        @RequestParam attendees: Int,
+        @RequestParam(required = false) exceptReservationId: Long?,
+    ): List<RoomAvailability> = reservationService.getAvailability(user(session), startAt, endAt, attendees, exceptReservationId)
+
     @GetMapping("/reservations")
     fun getAll(session: HttpSession): List<ReservationResponse> = reservationService.getAll(user(session)).map(::toResponse)
 
@@ -102,7 +122,7 @@ class ReservationController(
         val status = ReservationStatus.of(r, reservationService.now())
         return ReservationResponse(
             id = r.id!!, roomId = r.roomId, roomName = roomRepository.findById(r.roomId).map { it.name }.orElse("알 수 없음"),
-            title = r.title, startAt = r.startAt, endAt = r.endAt,
+            title = r.title, memo = r.memo, attendees = r.attendees, startAt = r.startAt, endAt = r.endAt,
             status = status, statusLabel = status.label, canChange = status.changeable, canCancel = status.changeable,
         )
     }

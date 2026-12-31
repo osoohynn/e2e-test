@@ -59,6 +59,19 @@ class ReservationApiTest {
         mockMvc.perform(post("/api/reservations/1/cancel").session(login("lee"))).andExpect(status().isForbidden)
     }
 
+    @Test
+    @DisplayName("TC-18 메모가 200자를 넘으면 400, 200자는 등록된다")
+    fun rejectsLongMemo() {
+        val kim = login("kim")
+
+        mockMvc.perform(create(kim, "10:00", "11:00", "가".repeat(201)))
+            .andExpect(status().isBadRequest)
+            .andExpect(jsonPath("$.message").value("메모는 200자까지 입력할 수 있습니다."))
+        mockMvc.perform(create(kim, "10:00", "11:00", "가".repeat(200)))
+            .andExpect(status().isCreated)
+            .andExpect(jsonPath("$.memo").value("가".repeat(200)))
+    }
+
     private fun login(username: String): MockHttpSession {
         val session = MockHttpSession()
         mockMvc.perform(post("/api/login").session(session).contentType(MediaType.APPLICATION_JSON).content("""{"username":"$username","password":"1234"}"""))
@@ -66,7 +79,7 @@ class ReservationApiTest {
         return session
     }
 
-    private fun create(session: MockHttpSession, start: String, end: String) = post("/api/reservations").session(session)
+    private fun create(session: MockHttpSession, start: String, end: String, memo: String = "") = post("/api/reservations").session(session)
         .contentType(MediaType.APPLICATION_JSON)
-        .content("""{"roomId":1,"title":"주간 회의","startAt":"2026-12-10T$start:00","endAt":"2026-12-10T$end:00"}""")
+        .content("""{"roomId":1,"title":"주간 회의","memo":"$memo","attendees":2,"startAt":"2026-12-10T$start:00","endAt":"2026-12-10T$end:00"}""")
 }

@@ -1,5 +1,6 @@
 package com.example.reservation
 
+import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
@@ -25,6 +26,8 @@ class Room(
     val capacity: Int,
 )
 
+const val MEMO_MAX_LENGTH = 200
+
 @Entity
 class Reservation(
     var roomId: Long,
@@ -33,6 +36,8 @@ class Reservation(
     var startAt: LocalDateTime,
     var endAt: LocalDateTime,
     var canceled: Boolean = false,
+    @Column(length = MEMO_MAX_LENGTH) var memo: String = "",
+    var attendees: Int = 1,
 ) {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

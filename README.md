@@ -44,6 +44,8 @@ npm run test:all
 | `npm run test:e2e` | Playwright E2E 테스트, 테스트 전용 서버(8097)를 자동으로 띄움 |
 | `npm run report` | 마지막 E2E 결과 리포트 |
 
+기능별 테스트 실행 영상은 [요구사항 문서](scenarios/01-requirements.md#기능별-실행-영상)에 모아 두었습니다.
+
 ## 읽는 순서
 
 | 순서 | 문서 | 내용 |

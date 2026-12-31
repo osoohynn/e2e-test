@@ -8,9 +8,11 @@ import type { Page } from '@playwright/test'
 export type FormInput = {
   roomId?: number
   title?: string
+  memo?: string
   date?: string
   start?: string
   end?: string
+  attendees?: number
 }
 
 export class ReservationPage {
@@ -18,6 +20,10 @@ export class ReservationPage {
 
   readonly list = () => this.page.getByTestId('reservation-list')
   readonly form = () => this.page.getByTestId('reservation-form')
+  readonly formMemo = () => this.page.getByTestId('form-memo')
+  readonly formAttendees = () => this.page.getByTestId('form-attendees')
+  readonly availabilityError = () => this.page.getByTestId('availability-error')
+  readonly roomOptions = () => this.page.getByTestId('form-room').getByRole('option')
   readonly formError = () => this.page.getByTestId('form-error')
   readonly cancelDialog = () => this.page.getByTestId('cancel-dialog')
 
@@ -44,9 +50,11 @@ export class ReservationPage {
   async fillForm(input: FormInput) {
     if (input.roomId !== undefined) await this.page.getByTestId('form-room').selectOption(String(input.roomId))
     if (input.title !== undefined) await this.page.getByTestId('form-title').fill(input.title)
+    if (input.memo !== undefined) await this.formMemo().fill(input.memo)
     if (input.date !== undefined) await this.page.getByTestId('form-date').fill(input.date)
     if (input.start !== undefined) await this.page.getByTestId('form-start').fill(input.start)
     if (input.end !== undefined) await this.page.getByTestId('form-end').fill(input.end)
+    if (input.attendees !== undefined) await this.formAttendees().fill(String(input.attendees))
   }
 
   async save() {

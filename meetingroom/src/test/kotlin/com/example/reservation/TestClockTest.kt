@@ -31,7 +31,7 @@ class TestClockTest {
             .andExpect(status().isOk)
         mockMvc.perform(
             post("/api/reservations").session(kim).contentType(MediaType.APPLICATION_JSON)
-                .content("""{"roomId":3,"title":"시계 확인","startAt":"2026-12-11T10:00:00","endAt":"2026-12-11T11:00:00"}"""),
+                .content("""{"roomId":3,"title":"시계 확인","attendees":2,"startAt":"2026-12-11T10:00:00","endAt":"2026-12-11T11:00:00"}"""),
         ).andExpect(status().isCreated)
 
         mockMvc.perform(get("/api/reservations").session(kim).header("X-Test-Now", "2026-12-11T10:00:00"))

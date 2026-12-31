@@ -1,5 +1,5 @@
 /*
- * FR-03 예약 변경 (scenarios/02-requirement-based-tc.md TC-30 ~ TC-33)
+ * FR-03 예약 변경 (scenarios/02-requirement-based-tc.md TC-30 ~ TC-33, TC-37)
  */
 import { test, expect } from '@playwright/test'
 import { ReservationPage } from './pages/reservation-page'
@@ -34,6 +34,7 @@ test.describe('예약 변경', () => {
     await expect(page.getByTestId('form-title')).toHaveValue(title)
     await expect(page.getByTestId('form-date')).toHaveValue(day)
     await expect(page.getByTestId('form-start')).toHaveValue('10:00')
+    await expect(reservations.formAttendees()).toHaveValue('2')
   })
 
   test('TC-32 저장에 실패하면 목록의 기존 시간이 유지된다', async ({ page }) => {
@@ -52,5 +53,20 @@ test.describe('예약 변경', () => {
     await page.getByTestId('form-close').click()
 
     await expect(reservations.item(title)).toContainText(`${day} 10:00 ~ 11:00`)
+  })
+
+  test('TC-37 메모를 바꿔 저장하면 변경 팝업에 바뀐 메모가 보인다', async ({ page }) => {
+    const memoTitle = uniqueTitle('메모 회의')
+    await createReservation(page.request, { title: memoTitle, memo: '빔프로젝터 필요', date: nextDay() })
+    await reservations.goto()
+
+    await reservations.openEdit(memoTitle)
+    await expect(reservations.formMemo()).toHaveValue('빔프로젝터 필요')
+    await reservations.fillForm({ memo: '화이트보드 필요' })
+    await reservations.save()
+    await expect(reservations.form()).toBeHidden()
+    await reservations.openEdit(memoTitle)
+
+    await expect(reservations.formMemo()).toHaveValue('화이트보드 필요')
   })
 })
