@@ -1,0 +1,22 @@
+{
+  "create": {
+    "slug": "48db8af4-c192-49cd-816f-935787aef281",
+    "url": "https://claude.ai/artifact/9zp7x7MrjRENMU3GVno3m2"
+  },
+  "change": {
+    "slug": "be6dae3a-a85a-461b-8cbc-f0b1bf3ce6d7",
+    "url": "https://claude.ai/artifact/QWsBD9BWvXtmb8caDuhdv6"
+  },
+  "cancel": {
+    "slug": "ed4b86c6-b845-45b5-bc31-b9a1ce5ef209",
+    "url": "https://claude.ai/artifact/WJXc7XKHmXNxrrajavfvjr"
+  },
+  "status": {
+    "slug": "c185c6e0-1541-4f88-87c6-25a5deda7aed",
+    "url": "https://claude.ai/artifact/Qu2UoHk2YsnrGq8ycbFVBA"
+  },
+  "availability": {
+    "slug": "c18313fd-87f8-4695-8a07-1cbc8c787bd1",
+    "url": "https://claude.ai/artifact/Qtx6ohxVbJ9SAYr8asyApg"
+  }
+}

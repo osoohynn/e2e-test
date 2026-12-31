@@ -53,6 +53,19 @@ stateDiagram-v2
 | FR-08 | 다른 사람 예약 보호 | 다른 사람의 예약은 조회, 변경, 취소 불가 |
 | FR-09 | 예약 가능 여부 조회 | 등록, 변경 팝업에서 날짜, 시간, 사용 인원에 따라 회의실마다 "예약 가능", "정원 초과", "이미 예약됨" 표시 |
 
+### 기능별 실행 영상
+
+요구사항대로 동작하는지 확인하는 E2E 테스트를 녹화한 영상입니다.
+빨간 네모는 테스트의 핵심 동작과 확인한 결과입니다.
+
+| 요구사항 | 기능 | 영상 | 담긴 TC |
+|---|---|---|---|
+| FR-01 | 예약 등록 | [영상 보기](https://claude.ai/artifact/9zp7x7MrjRENMU3GVno3m2) | TC-01, TC-03, TC-04, TC-05, TC-06, TC-08, TC-15, TC-16, TC-17 |
+| FR-03 | 예약 변경 | [영상 보기](https://claude.ai/artifact/QWsBD9BWvXtmb8caDuhdv6) | TC-30, TC-31, TC-32, TC-33, TC-37 |
+| FR-04, FR-05 | 예약 취소 | [영상 보기](https://claude.ai/artifact/WJXc7XKHmXNxrrajavfvjr) | TC-40, TC-41, TC-42 |
+| FR-06, FR-07 | 시간에 따른 예약 상태 | [영상 보기](https://claude.ai/artifact/Qu2UoHk2YsnrGq8ycbFVBA) | TC-46, TC-47, TC-60 |
+| FR-09 | 예약 가능 여부 조회 | [영상 보기](https://claude.ai/artifact/Qtx6ohxVbJ9SAYr8asyApg) | TC-90, TC-91, TC-92, TC-94, TC-95, TC-99, TC-103, TC-105, TC-106 |
+
 ## 입력 규칙 (FR-01, FR-03)
 
 | 규칙 | 어기면 나오는 오류 문구 |
